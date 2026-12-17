@@ -910,7 +910,7 @@ details{border-left:4px solid rgba(201,154,18,.55)}
 const CONFIG = {
   waPanitia: "6285921146337",           // nomor WA panitia, format 62xxx tanpa + dan spasi
   namaPanitia: "Panitia Little Journey",
-  jumlahPeserta: 25, // jumlah peserta yang sudah gabung grup. Ubah angka ini saat bertambah (isi 0 untuk menyembunyikan)
+  jumlahPeserta: 55, // jumlah peserta yang sudah gabung grup. Ubah angka ini saat bertambah (isi 0 untuk menyembunyikan)
   kuotaSouvenir: 50, // souvenir untuk pendaftar pertama (isi 0 untuk menyembunyikan progress bar)
   linkGrupWA: "https://chat.whatsapp.com/KFujvqb7WJGLQKX4RTz5K4", // link grup peserta, tombol "Gabung grup" langsung ke sini
   lokasi: "Sekolah Adab Kuttab Ummul Quro Indonesia",
@@ -943,7 +943,8 @@ $('waTanya').href = 'https://wa.me/' + CONFIG.waPanitia;
   box.hidden=false; box.style.display='block';
   $('svKuota').textContent=k; $('svMax').textContent=k; $('svHalf').textContent=Math.round(k/2);
   const sisa=Math.max(k-n,0);
-  $('svMsg').innerHTML = sisa>0 ? 'Tinggal <b>'+sisa+' souvenir</b> lagi untuk pendaftar pertama. Yuk, menyusul! 🎁' : 'Souvenir pendaftar pertama sudah habis. Terima kasih, ayah bunda! 💚';
+  $('svMsg').innerHTML = sisa>0 ? 'Tinggal <b>'+sisa+' souvenir</b> lagi untuk pendaftar pertama. Yuk, menyusul! 🎁' : 'Alhamdulillah, souvenir untuk 50 pendaftar pertama sudah habis. Ayah bunda masih bisa bergabung, kuota acara terbatas! 💚';
+  if(sisa===0){ const of=box.querySelector('.of'); if(of) of.textContent='Target '+k+' souvenir pendaftar pertama sudah tercapai 🎉'; }
   const pct=Math.min(n/k,1)*100;
   const go=()=>{
     const t0=performance.now(), d=2400; const step=t=>{ const p=Math.min((t-t0)/d,1), e=1-Math.pow(1-p,3); $('svNum').textContent=Math.round(n*e); $('svFill').style.width=(pct*e)+'%'; $('svKid').style.left=(pct*e)+'%'; if(p<1) requestAnimationFrame(step); else if(sisa===0) box.classList.add('done'); }; requestAnimationFrame(step); };
